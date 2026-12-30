@@ -1,0 +1,97 @@
+{
+ "id":"living-cell","title":"The living cell","subtitle":"Sample course: how a cell is built, fed, powered and copied.","subject":"Cell biology","language":"en","theme": "hubble",
+ "hero":{"name":"Nova"},
+ "intro":"Welcome aboard! Five worlds hold the secrets of the cell. Press the orange button and the autopilot takes us to the first one, or fly there yourself.",
+ "levels":[
+  {"id":"map","title":"Inside the cell","minutes":6,"goal":"Name the main organelles and say what each one does.","hook":"A cell is a tiny walled city. Tap a label and I will show you around.",
+   "steps":[
+    {"title":"A city with districts","body":"An animal cell is split into compartments called **organelles**. Each one keeps its own chemistry, so reactions that would clash can run side by side.\n\nTap every label on the model before you move on.",
+     "visual":{"type":"parts","spin":0.12,"parts":[
+      {"shape":"ellipsoid","size":[2.1,1.5,1.5],"finish":"glass","color":"#7fc4c9","opacity":0.24,"label":"Membrane","labelAt":[-1.75,0.95,0.3],"detail":"A thin lipid bilayer. It decides what enters and what leaves."},
+      {"shape":"sphere","size":[0.62],"finish":"organic","color":"#2563a8","pos":[0.15,0.05,0],"label":"Nucleus","detail":"Stores the DNA and sends out mRNA copies of genes."},
+      {"shape":"sphere","size":[0.22],"finish":"glow","color":"#e0a21b","pos":[0.42,0.28,0.45]},
+      {"shape":"capsule","size":[0.17,0.42],"finish":"organic","color":"#d9722c","pos":[-1.1,-0.4,0.55],"rot":[0,20,65],"label":"Mitochondrion","detail":"Releases energy from glucose and stores it as **ATP**.","copies":[[1.2,-0.62,0.35],[-0.75,0.75,-0.5]]},
+      {"shape":"torus","size":[0.85,0.05],"finish":"organic","color":"#a83f6e","pos":[0.15,0.05,0],"rot":[70,0,10],"label":"Rough ER","labelAt":[0.95,-0.42,0.6],"detail":"Folded membrane studded with ribosomes. Proteins are made and folded here."},
+      {"shape":"torus","size":[0.98,0.045],"finish":"organic","color":"#a83f6e","pos":[0.15,0.05,0],"rot":[80,8,0]},
+      {"shape":"torus","size":[0.34,0.06],"color":"#e0a21b","pos":[1.2,0.55,0.3],"rot":[60,30,0],"label":"Golgi apparatus","detail":"Sorts and packages proteins, then ships them in vesicles."},
+      {"shape":"torus","size":[0.26,0.055],"color":"#e0a21b","pos":[1.2,0.68,0.3],"rot":[60,30,0]},
+      {"shape":"sphere","size":[0.15],"color":"#2f8a57","pos":[-0.85,0.25,0.85],"label":"Lysosome","detail":"A bag of digestive enzymes that breaks down worn-out parts.","copies":[[0.6,-0.9,0.6]]}
+     ]}},
+    {"title":"Match the job","body":"Structure and job go together: the organelle that makes ATP has folded inner membranes, because folds give **more surface** for the reactions.","say":"Pick one on the left, then its partner on the right.",
+     "activity":{"type":"match","prompt":"Pair each organelle with its job.","pairs":[["Nucleus","Stores DNA"],["Mitochondrion","Makes ATP"],["Golgi apparatus","Packages proteins"],["Lysosome","Digests waste"]],"why":"Every organelle is a specialist."}},
+    {"title":"Two families of cells","body":"| | Prokaryote | Eukaryote |\n|---|---|---|\n| Nucleus | no | yes |\n| Size | 1 to 5 µm | 10 to 100 µm |\n| Ribosomes | yes | yes |\n\nBacteria are prokaryotes. Plants, animals and fungi are eukaryotes.",
+     "visual":{"type":"bars","unit":"µm","data":[{"label":"Bacterium","value":2,"detail":"A typical prokaryote. No nucleus."},{"label":"Animal cell","value":20,"detail":"About ten times wider than a bacterium."},{"label":"Plant cell","value":50,"detail":"Large, with a wall, a vacuole and chloroplasts."}]},
+     "activity":{"type":"sort","prompt":"Sort each feature.","bins":["Both","Eukaryotes only"],"items":[{"text":"Ribosomes","bin":"Both","why":"All cells make proteins."},{"text":"Nucleus","bin":"Eukaryotes only"},{"text":"Cell membrane","bin":"Both","why":"Every cell needs a border."},{"text":"Mitochondria","bin":"Eukaryotes only"}]}}
+   ],
+   "summary":["Organelles are compartments with their own chemistry.","The nucleus stores DNA; mitochondria make ATP; the Golgi packages proteins; lysosomes digest waste.","Prokaryotes have no nucleus. Eukaryotes do."],
+   "quiz":{"pass":0.7,"questions":[
+    {"q":"Which organelle releases the energy stored in glucose?","choices":["Mitochondrion","Lysosome","Nucleus","Golgi apparatus"],"answer":0,"why":"Mitochondria run aerobic respiration and make most of the cell's ATP.","review":0},
+    {"type":"truefalse","q":"A bacterium keeps its DNA inside a nucleus.","answer":false,"why":"Bacteria are prokaryotes: their DNA floats in the cytoplasm.","review":2},
+    {"type":"multi","q":"Which structures are found in **both** prokaryotes and eukaryotes?","choices":["Ribosomes","Cell membrane","Nucleus","Mitochondria"],"answer":[0,1],"why":"All cells need a border and a way to make proteins.","review":2},
+    {"type":"order","q":"Put the path of a secreted protein in order.","items":["Rough ER","Golgi apparatus","Vesicle","Outside the cell"],"why":"Proteins are made on the rough ER, packaged in the Golgi, then carried out in vesicles.","review":0}
+   ]}},
+  {"id":"membrane","title":"The border wall","minutes":6,"goal":"Explain how the membrane controls traffic.","hook":"This wall is only two molecules thick, yet it guards everything.",
+   "steps":[
+    {"title":"A sandwich of lipids","body":"The membrane is a **phospholipid bilayer**. The heads love water, so they face outward. The tails avoid water, so they hide in the middle.",
+     "visual":{"type":"layers","layers":[{"id":"out","label":"Outside","color":"#6fb7e8","detail":"Watery fluid around the cell."},{"id":"h1","label":"Outer heads","color":"#c8312f","detail":"**Hydrophilic**: attracted to water."},{"id":"t","label":"Fatty tails","color":"#e0a21b","detail":"**Hydrophobic**: they repel water and block charged particles."},{"id":"h2","label":"Inner heads","color":"#c8312f","detail":"Hydrophilic again, facing the cytoplasm."},{"id":"in","label":"Cytoplasm","color":"#2b9c9c","detail":"The watery inside of the cell."}]},
+     "activity":{"type":"check","question":{"q":"Which particle slips through the tails most easily?","choices":["Oxygen, small and uncharged","A sodium ion, charged","Glucose, large and polar"],"answer":0,"why":"Small uncharged molecules dissolve in the fatty middle. Ions and large polar molecules need a protein gate."}}},
+    {"title":"Water, a polar molecule","body":"Water is **polar**: oxygen pulls the shared electrons closer, so it is slightly negative and the hydrogens are slightly positive.",
+     "visual":{"type":"molecule","atoms":[{"el":"O","pos":[0,0,0],"label":"O (δ−)","detail":"Oxygen attracts the electrons more strongly."},{"el":"H","pos":[0.76,-0.59,0],"label":"H (δ+)","detail":"Left slightly positive."},{"el":"H","pos":[-0.76,-0.59,0]}],"bonds":[[0,1],[0,2]]}},
+    {"title":"Osmosis follows the gradient","body":"Water moves toward the side with **more dissolved solute**. The steeper the difference, the faster the flow:\n\n$$J = L_p\\,(\\Delta C)$$\n\nMove the slider and watch the line change.",
+     "visual":{"type":"curve","x":[0,10],"y":[0,10],"fns":[{"expr":"k*x","label":"Flow J","color":"#6fb7e8"}],"params":[{"name":"k","label":"Permeability L","min":0.1,"max":2,"step":0.1,"value":0.6}],"readouts":[{"label":"Flow when ΔC = 4","expr":"k*4"}]}}
+   ],
+   "summary":["The membrane is a phospholipid bilayer: heads outward, tails inward.","Small uncharged molecules cross freely. Ions and glucose need proteins.","Osmosis moves water toward the higher solute concentration: $J = L_p\\,\\Delta C$."],
+   "quiz":{"questions":[
+    {"q":"Why do the fatty tails face each other?","choices":["They avoid water","They attract ions","They carry the DNA"],"answer":0,"why":"Tails are hydrophobic, so they hide from the water on both sides.","review":0},
+    {"type":"numeric","q":"With $L_p = 0.5$ and $\\Delta C = 6$, what is the flow $J$?","answer":3,"why":"$J = 0.5 \\times 6 = 3$.","review":2},
+    {"type":"fill","q":"What do we call the movement of water across a membrane?","answer":["osmosis"],"why":"Osmosis is the diffusion of water through a membrane that blocks the solute.","review":2},
+    {"type":"truefalse","q":"Sodium ions pass straight through the fatty tails.","answer":false,"why":"They are charged, so they need a channel or a pump.","review":0}
+   ]}},
+  {"id":"energy","title":"The powerhouse","minutes":7,"goal":"Follow the energy from glucose to ATP.","hook":"Time to feed the furnace. Follow the sparks around the wheel.",
+   "steps":[
+    {"title":"Three stages","body":"Aerobic respiration takes glucose apart in stages, so its energy is released in small usable amounts:\n\n$$C_6H_{12}O_6 + 6O_2 \\rightarrow 6CO_2 + 6H_2O$$",
+     "visual":{"type":"flow","nodes":[{"id":"g","label":"Glycolysis","detail":"In the cytoplasm. Glucose becomes two pyruvates."},{"id":"k","label":"Krebs cycle","detail":"In the matrix. Carbon leaves as CO₂."},{"id":"e","label":"Electron transport","detail":"On the inner membrane. Makes most of the ATP."}]}},
+    {"title":"Step through the Krebs cycle","body":"A two-carbon group joins a four-carbon carrier. Two carbons leave as carbon dioxide and the carrier is ready again.",
+     "visual":{"type":"flow","cycle":true,"nodes":[{"id":"cit","label":"Citrate, 6C"},{"id":"ket","label":"Ketoglutarate, 5C"},{"id":"suc","label":"Succinate, 4C"},{"id":"oxa","label":"Oxaloacetate, 4C"}]},
+     "frames":[{"title":"Join","hi":["cit"],"note":"Acetyl-CoA (2C) meets oxaloacetate (4C) and forms citrate (6C)."},{"title":"First carbon lost","hi":["ket"],"note":"One CO₂ leaves and NADH is made."},{"title":"Second carbon lost","hi":["suc"],"note":"Another CO₂ leaves, with more NADH and one ATP (or GTP)."},{"title":"Reset","hi":["oxa"],"note":"The four-carbon carrier is rebuilt. The wheel turns again."}]},
+    {"title":"Enzymes have a top speed","body":"Every stage depends on **enzymes**. Add more substrate and the rate climbs, then levels off at $V_{max}$ when every enzyme is busy:\n\n$$v = \\frac{V_{max}[S]}{K_m + [S]}$$",
+     "visual":{"type":"curve","x":[0,20],"y":[0,10],"fns":[{"expr":"V*x/(K+x)","label":"Rate v","color":"#e0a21b"},{"expr":"V","label":"Vmax","color":"#c8312f"}],"params":[{"name":"V","label":"Vmax","min":2,"max":9,"step":0.5,"value":8},{"name":"K","label":"Km","min":0.5,"max":10,"step":0.5,"value":3}],"readouts":[{"label":"Rate at [S] = Km","expr":"V*K/(K+K)"}]},
+     "activity":{"type":"worked","prompt":"Worked example: $V_{max}=8$, $K_m=2$, $[S]=6$","steps":["Write the formula: $v = \\frac{V_{max}[S]}{K_m+[S]}$","Substitute: $v = \\frac{8 \\times 6}{2 + 6}$","Compute: $v = 48 / 8 = 6$"],"why":"At $[S] = K_m$ the rate is always half of $V_{max}$."}}
+   ],
+   "summary":["Respiration runs in three stages: glycolysis, Krebs cycle, electron transport.","The Krebs cycle releases carbon as CO₂ and rebuilds its own carrier.","Enzyme rate: $v = V_{max}[S]/(K_m+[S])$. At $[S]=K_m$, $v = V_{max}/2$."],
+   "quiz":{"questions":[
+    {"q":"Where does glycolysis take place?","choices":["Cytoplasm","Matrix","Inner membrane","Nucleus"],"answer":0,"why":"Glycolysis happens in the cytoplasm, before anything enters the mitochondrion.","review":0},
+    {"type":"numeric","q":"$V_{max} = 10$, $K_m = 5$ and $[S] = 5$. What is the rate?","answer":5,"why":"When $[S] = K_m$, the rate is half of $V_{max}$.","review":2},
+    {"type":"order","q":"Order the stages of aerobic respiration.","items":["Glycolysis","Krebs cycle","Electron transport"],"why":"Each stage feeds the next with carbon or electrons.","review":0},
+    {"type":"truefalse","q":"The carbon of glucose leaves the cell as CO₂.","answer":true,"why":"The Krebs cycle strips carbons off as carbon dioxide.","review":1}
+   ]}},
+  {"id":"dna","title":"The code vault","minutes":6,"goal":"Explain how DNA becomes protein.","hook":"The vault holds instructions written with only four letters.",
+   "steps":[
+    {"title":"From gene to protein","body":"Information flows one way in most cells: **DNA → RNA → protein**.",
+     "visual":{"type":"graph","nodes":[{"id":"d","label":"DNA","size":1.4,"detail":"The master copy. It stays in the nucleus."},{"id":"m","label":"mRNA","detail":"A working copy of one gene."},{"id":"r","label":"Ribosome","detail":"Reads the mRNA three letters at a time."},{"id":"t","label":"tRNA","detail":"Brings the matching amino acid."},{"id":"p","label":"Protein","size":1.3,"detail":"A folded chain of amino acids that does the work."}],"edges":[["d","m"],["m","r"],["t","r"],["r","p"]]}},
+    {"title":"Read a message","body":"The ribosome reads **codons**, groups of three bases. Press play to translate this short mRNA.",
+     "visual":{"type":"array","cells":["A","U","G","G","C","U","U","A","A"]},
+     "frames":[{"title":"AUG","hi":["0","1","2"],"note":"The start codon. It also codes for methionine."},{"title":"GCU","hi":["3","4","5"],"note":"Codes for alanine."},{"title":"UAA","hi":["6","7","8"],"note":"A stop codon. The protein is released."}],
+     "activity":{"type":"cards","cards":[{"front":"Transcription","back":"DNA is copied into mRNA, in the nucleus."},{"front":"Translation","back":"mRNA is read into protein, at the ribosome."}]}}
+   ],
+   "summary":["DNA → mRNA (transcription) → protein (translation).","A codon is three bases. AUG starts; UAA, UAG and UGA stop."],
+   "quiz":{"questions":[
+    {"q":"What does a ribosome read?","choices":["mRNA codons","Whole chromosomes","Lipids"],"answer":0,"why":"Ribosomes read mRNA three bases at a time.","review":1},
+    {"type":"numeric","q":"How many bases code for 7 amino acids, not counting the stop codon?","answer":21,"tolerance":0,"why":"Three bases per amino acid: $3 \\times 7 = 21$.","review":1},
+    {"type":"fill","q":"Name the process that copies DNA into mRNA.","answer":["transcription"],"why":"Transcription makes the RNA copy. Translation reads it.","review":1}
+   ]}},
+  {"id":"division","title":"One becomes two","minutes":5,"goal":"Put the phases of mitosis in order.","hook":"Last world! One cell goes in, two come out.",
+   "steps":[
+    {"title":"Four phases","body":"**Mitosis** shares copied chromosomes equally between two nuclei. Remember **PMAT**.",
+     "visual":{"type":"timeline","events":[{"label":"Prophase","detail":"Chromosomes condense and become visible."},{"label":"Metaphase","detail":"They line up in the **middle**."},{"label":"Anaphase","detail":"The two copies are pulled **apart**."},{"label":"Telophase","detail":"Two nuclei form."}]},
+     "activity":{"type":"order","prompt":"Rebuild the sequence.","items":["Prophase","Metaphase","Anaphase","Telophase"],"why":"PMAT."}}
+   ],
+   "summary":["Mitosis: prophase, metaphase, anaphase, telophase (PMAT).","The result is two genetically identical nuclei."],
+   "quiz":{"questions":[
+    {"q":"In which phase do chromosomes line up in the middle?","choices":["Metaphase","Prophase","Telophase"],"answer":0,"why":"**M**etaphase, **m**iddle.","review":0},
+    {"type":"truefalse","q":"Mitosis produces two genetically identical nuclei.","answer":true,"why":"Each receives one copy of every chromosome.","review":0},
+    {"type":"fill","q":"In which phase are the copies pulled apart?","answer":["anaphase"],"why":"**A**naphase, **a**part.","review":0}
+   ]}}
+ ],
+ "final":{"count":10,"pass":0.75,"victory":"You can explain how a cell is built, fed, powered and copied."}
+}

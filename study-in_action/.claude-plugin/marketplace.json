@@ -1,0 +1,7 @@
+{
+  "name": "study-in-action",
+  "owner": { "name": "study-in-action" },
+  "plugins": [
+    { "name": "study-in-action", "source": "./", "description": "Turns course files into a playable 3D galaxy: fly from Earth, land on one world per lesson, and pass its quiz to refuel for the next." }
+  ]
+}

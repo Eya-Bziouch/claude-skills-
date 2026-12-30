@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.zip binary
+*.jpg binary
+skills/study-in-action/assets/vendor/*.js linguist-vendored -diff
+docs/index.html linguist-generated -diff

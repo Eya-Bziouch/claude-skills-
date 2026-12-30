@@ -1,0 +1,7 @@
+{
+  "name": "study-in-action",
+  "description": "Turns course files into a playable 3D galaxy: fly from Earth, land on one world per lesson, and pass its quiz to refuel for the next.",
+  "version": "3.0.0",
+  "license": "MIT",
+  "keywords": ["study", "education", "3d", "quiz", "students", "revision"]
+}
